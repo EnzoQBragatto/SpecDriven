@@ -1,0 +1,62 @@
+
+> game-copilot@0.2.0 demo
+> tsx src/game/demo.ts game=sonic-the-hedgehog fita=speedrunner speed=0 engine=docker
+
+ Container game-copilot-emqx Recreate 
+ Container game-copilot-emqx Recreated 
+ Container game-copilot-emqx Starting 
+ Container game-copilot-emqx Started 
+▶ Game Copilot — sonic-the-hedgehog — fita "speedrunner" (speed 0x)
+
+- Connecting...
+√ Connected
+- Subscribing to game/#...
+√ Subscribed to game/#
+received_at: 2026-12-29T22:08:39.244Z, topic: game/telemetry/area_entered, qos: 1, size: 185B
+{"pattern":"game/telemetry/area_entered","data":{"type":"game/telemetry/area_entered","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":0,"data":{"area":"green-hill"}}}
+
+[0ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 1. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-1.md
+received_at: 2026-12-29T22:08:39.248Z, topic: game/recommendations, qos: 1, size: 383B
+{"pattern":"game/recommendations","data":{"type":"game/recommendations","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":0,"data":{"source":"progression-advisor","profile":"casual","message":"Próximo objetivo: Green Hill Act 1. Avance com calma e mantenha anéis para proteção.","evidence":{"wikiPage":"openwiki/sonic-the-hedgehog/levels/green-hill-act-1.md"}}}}
+
+received_at: 2026-12-29T22:08:39.314Z, topic: game/telemetry/level_started, qos: 1, size: 196B
+{"pattern":"game/telemetry/level_started","data":{"type":"game/telemetry/level_started","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":100,"data":{"level":"green-hill-act-1"}}}
+
+received_at: 2026-12-29T22:08:39.376Z, topic: game/telemetry/level_completed, qos: 1, size: 235B
+{"pattern":"game/telemetry/level_completed","data":{"type":"game/telemetry/level_completed","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":200,"data":{"level":"green-hill-act-1","exit":"normal","durationMs":30000}}}
+
+[200ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 2. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-2.md
+received_at: 2026-12-29T22:08:39.378Z, topic: game/recommendations, qos: 1, size: 385B
+{"pattern":"game/recommendations","data":{"type":"game/recommendations","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":200,"data":{"source":"progression-advisor","profile":"casual","message":"Próximo objetivo: Green Hill Act 2. Avance com calma e mantenha anéis para proteção.","evidence":{"wikiPage":"openwiki/sonic-the-hedgehog/levels/green-hill-act-2.md"}}}}
+
+received_at: 2026-12-29T22:08:39.439Z, topic: game/telemetry/level_started, qos: 1, size: 196B
+{"pattern":"game/telemetry/level_started","data":{"type":"game/telemetry/level_started","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":300,"data":{"level":"green-hill-act-2"}}}
+
+received_at: 2026-12-29T22:08:39.501Z, topic: game/telemetry/level_completed, qos: 1, size: 235B
+{"pattern":"game/telemetry/level_completed","data":{"type":"game/telemetry/level_completed","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":400,"data":{"level":"green-hill-act-2","exit":"normal","durationMs":30000}}}
+
+[400ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 3. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md
+[400ms] [progression-advisor] (perfil: speedrunner)
+  Próximo objetivo: Green Hill Act 3. Priorize alcançar o fim do ato pela rota que você já conhece.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md
+received_at: 2026-12-29T22:08:39.502Z, topic: game/profile_changed, qos: 1, size: 236B
+{"pattern":"game/profile_changed","data":{"type":"game/profile_changed","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":400,"data":{"profile":"speedrunner","confidence":1,"signals":["mediana-rapida","sem-segredos"]}}}
+
+received_at: 2026-12-29T22:08:39.503Z, topic: game/recommendations, qos: 1, size: 385B
+{"pattern":"game/recommendations","data":{"type":"game/recommendations","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":400,"data":{"source":"progression-advisor","profile":"casual","message":"Próximo objetivo: Green Hill Act 3. Avance com calma e mantenha anéis para proteção.","evidence":{"wikiPage":"openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md"}}}}
+
+received_at: 2026-12-29T22:08:39.503Z, topic: game/recommendations, qos: 1, size: 403B
+{"pattern":"game/recommendations","data":{"type":"game/recommendations","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":400,"data":{"source":"progression-advisor","profile":"speedrunner","message":"Próximo objetivo: Green Hill Act 3. Priorize alcançar o fim do ato pela rota que você já conhece.","evidence":{"wikiPage":"openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md"}}}}
+
+received_at: 2026-12-29T22:08:39.560Z, topic: game/telemetry/level_started, qos: 1, size: 196B
+{"pattern":"game/telemetry/level_started","data":{"type":"game/telemetry/level_started","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":500,"data":{"level":"green-hill-act-3"}}}
+
+received_at: 2026-12-29T22:08:39.624Z, topic: game/telemetry/level_completed, qos: 1, size: 235B
+{"pattern":"game/telemetry/level_completed","data":{"type":"game/telemetry/level_completed","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":600,"data":{"level":"green-hill-act-3","exit":"normal","durationMs":30000}}}
+

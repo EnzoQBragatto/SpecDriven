@@ -1,13 +1,16 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { connect } from "node:net";
+import { createRequire } from "node:module";
+import { MQTT_URL } from "./mqtt-config.js";
 
-const BROKER_HOST = "127.0.0.1";
-const BROKER_PORT = 1883;
+const brokerUrl = new URL(MQTT_URL);
+const BROKER_HOST = brokerUrl.hostname;
+const BROKER_PORT = Number(brokerUrl.port || "1883");
 
-/** Sobe o EMQX com podman compose — o único jeito de iniciar o broker. */
-export function startBroker(): void {
-  const result = spawnSync("podman", ["compose", "up", "-d"], {
+/** Sobe a mesma imagem EMQX por compose com o engine explicitamente escolhido. */
+export function startBroker(engine: "podman" | "docker" = "podman"): void {
+  const result = spawnSync(engine, ["compose", "up", "-d"], {
     stdio: "inherit",
   });
   if (result.error) {
@@ -15,7 +18,7 @@ export function startBroker(): void {
   }
   if (result.status !== 0) {
     throw new Error(
-      `podman compose up falhou com o código ${String(result.status)}`,
+      `${engine} compose up falhou com o código ${String(result.status)}`,
     );
   }
 }
@@ -26,6 +29,11 @@ export async function waitForBroker(timeoutMs = 15_000): Promise<void> {
   while (Date.now() < limite) {
     const pronta = await new Promise<boolean>((resolve) => {
       const socket = connect({ host: BROKER_HOST, port: BROKER_PORT });
+      socket.setTimeout(Math.max(1, Math.min(500, limite - Date.now())));
+      socket.once("timeout", () => {
+        socket.destroy();
+        resolve(false);
+      });
       socket.once("connect", () => {
         socket.destroy();
         resolve(true);
@@ -43,7 +51,7 @@ export async function waitForBroker(timeoutMs = 15_000): Promise<void> {
 
 /**
  * Abre o MQTTX CLI como observador de `game/#` — o "barramento visível" da
- * demo. O binário vem do devDependency `mqttx-cli` via `node_modules/.bin`.
+ * demo. O entrypoint vem do devDependency `mqttx-cli` e roda pelo Node atual.
  *
  * O CLI é lento para iniciar (~7s nesta máquina), então só retornamos depois
  * que ele confirmar `Subscribed to game/#`. Sem isso a fita seria publicada
@@ -53,8 +61,8 @@ export async function startMqttxObserver(
   timeoutMs = 20_000,
 ): Promise<ChildProcess> {
   const observer = spawn(
-    "mqttx",
-    ["sub", "-t", "game/#", "-h", BROKER_HOST, "-p", String(BROKER_PORT)],
+    process.execPath,
+    [createRequire(import.meta.url).resolve("mqttx-cli/bin/index.js"), "sub", "-t", "game/#", "-q", "1", "-h", BROKER_HOST, "-p", String(BROKER_PORT)],
     { stdio: ["ignore", "pipe", "pipe"] },
   );
 

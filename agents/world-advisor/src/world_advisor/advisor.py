@@ -45,7 +45,7 @@ class WorldAdvisor:
         return None
 
     def advise(self, event: GameEvent) -> None:
-        if event.type != PROFILE_CHANGED_TOPIC:
+        if event.type != PROFILE_CHANGED_TOPIC or event.gameId != "super-mario-world":
             return
 
         profile = event.data["profile"]

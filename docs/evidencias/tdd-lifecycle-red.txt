@@ -1,0 +1,39 @@
+
+ RUN  v3.2.7 <workspace>
+
+ ❯ tests/player-profiler.test.ts (6 tests | 1 failed) 13ms
+   × PlayerProfiler (pela seam do barramento) > não duplica a assinatura no ciclo de vida Nest 10ms
+     → expected [ { …(4) } ] to have a length of +0 but got 1
+   ✓ PlayerProfiler (pela seam do barramento) > não infere antes do bootstrap de 5 eventos de telemetria 1ms
+   ✓ PlayerProfiler (pela seam do barramento) > classifica casual no default (sem segredos, níveis longos) 1ms
+   ✓ PlayerProfiler (pela seam do barramento) > classifica speedrunner com níveis rápidos e zero segredos 0ms
+   ✓ PlayerProfiler (pela seam do barramento) > classifica completionist com secret exits suficientes 0ms
+   ✓ PlayerProfiler (pela seam do barramento) > prioriza speedrunner: rápido com segredos não é speedrunner 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/player-profiler.test.ts > PlayerProfiler (pela seam do barramento) > não duplica a assinatura no ciclo de vida Nest
+AssertionError: expected [ { …(4) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/player-profiler.test.ts:55:18
+     53|       localBus.publish(makeEvent(GAME_TOPIC.areaEntered, "lifecycle", …
+     54|     }
+     55|     expect(seen).toHaveLength(0);
+       |                  ^
+     56|   });
+     57|   let bus: EventBusService;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  18:56:30
+   Duration  1.16s (transform 64ms, setup 9ms, collect 611ms, tests 13ms, environment 0ms, prepare 129ms)
+

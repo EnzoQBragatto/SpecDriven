@@ -1,0 +1,26 @@
+
+ RUN  v3.2.7 <workspace>
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/demo-options.test.ts [ tests/demo-options.test.ts ]
+Error: Cannot find module '../src/game/demo-options.js' imported from '<workspace>/tests/demo-options.test.ts'
+ ❯ tests/demo-options.test.ts:2:1
+      1| import { describe, expect, it } from "vitest";
+      2| import { parseDemoOptions } from "../src/game/demo-options.js";
+       | ^
+      3| 
+      4| describe("opções públicas da demo", () => {
+
+Caused by: Error: Failed to load url ../src/game/demo-options.js (resolved id: ../src/game/demo-options.js) in <workspace>/tests/demo-options.test.ts. Does the file exist?
+ ❯ loadAndTransform ../../../Enzo%20Bragatto/Desktop/game-copilot/node_modules/vite/dist/node/chunks/config.js:22907:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:05:50
+   Duration  472ms (transform 29ms, setup 8ms, collect 0ms, tests 0ms, environment 0ms, prepare 117ms)
+
