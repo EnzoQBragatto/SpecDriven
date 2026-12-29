@@ -1,0 +1,47 @@
+> game-copilot@0.2.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <workspace>
+
+stderr | tests/event-bus.test.ts > EventBusService > isola a falha: handler que lança não derruba os demais assinantes
+[event-bus] handler falhou no tópico "game/telemetry/area_entered": Error: handler quebrado
+    at <workspace>\tests\event-bus.test.ts:69:13
+    at EventBusDouble.publish (<workspace>\tests\helpers\event-bus-double.ts:19:9)
+    at <workspace>\tests\event-bus.test.ts:73:9
+    at file:///<workspace>/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///<workspace>/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///<workspace>/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///<workspace>/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///<workspace>/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+ ✓ tests/event-bus.test.ts (6 tests) 17ms
+ ✓ tests/console-ui.test.ts (2 tests) 6ms
+ ✓ tests/demo-options.test.ts (7 tests) 7ms
+ ✓ tests/playthrough-runner.test.ts (5 tests) 46ms
+ ✓ tests/knowledge-loader.test.ts (10 tests) 49ms
+ ✓ tests/progression-advisor.test.ts (3 tests) 6ms
+ ✓ tests/player-profiler.test.ts (6 tests) 6ms
+ ✓ tests/multi-game.test.ts (10 tests) 220ms
+stderr | tests/mqtt-event-bus.test.ts > MqttEventBus (transporte MQTT via @nestjs/microservices) > isola a falha de um handler na entrega vinda do broker
+[mqtt-event-bus] handler falhou no tópico "game/telemetry/area_entered": Error: handler quebrado
+    at <workspace>\tests\mqtt-event-bus.test.ts:69:13
+    at MqttEventBus.deliver (<workspace>\src\application\event-bus\mqtt-event-bus.ts:74:9)
+    at <workspace>\tests\mqtt-event-bus.test.ts:73:22
+    at Proxy.assertThrows (file:///<workspace>/node_modules/chai/index.js:2767:5)
+    at Proxy.methodWrapper (file:///<workspace>/node_modules/chai/index.js:1686:25)
+    at Proxy.<anonymous> (file:///<workspace>/node_modules/@vitest/expect/dist/index.js:1088:12)
+    at Proxy.overwritingMethodWrapper (file:///<workspace>/node_modules/chai/index.js:1735:33)
+    at Proxy.<anonymous> (file:///<workspace>/node_modules/@vitest/expect/dist/index.js:1420:16)
+    at Proxy.<anonymous> (file:///<workspace>/node_modules/@vitest/expect/dist/index.js:1029:14)
+    at Proxy.methodWrapper (file:///<workspace>/node_modules/chai/index.js:1686:25)
+
+ ✓ tests/mqtt-event-bus.test.ts (4 tests) 38ms
+ ✓ tests/app-module.test.ts (1 test) 20ms
+
+ Test Files  10 passed (10)
+      Tests  54 passed (54)
+   Start at  19:07:47
+   Duration  2.43s (transform 818ms, setup 209ms, collect 7.35s, tests 414ms, environment 3ms, prepare 2.55s)

@@ -25,4 +25,3 @@ Create a GitHub issue (spec = issue-pai do estágio; tickets = sub-issues).
 ## When a skill says "fetch the relevant ticket"
 
 Read it as in **Read an issue** above.
-

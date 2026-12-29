@@ -6,6 +6,19 @@ from world_advisor.models import GameEvent, RecommendationDraft
 PAGE = "openwiki/super-mario-world/levels/forest-of-illusion-4.md"
 
 
+def test_game_id_contract_preserves_mario_and_ignores_sonic() -> None:
+    retriever = FakeWikiRetriever({PAGE: "# Mario"})
+    model = FakeAdviceModel(RecommendationDraft(message="Dica Mario", wikiPage=PAGE))
+    bus = FakeEventBus()
+    advisor = WorldAdvisor(retriever, model, bus)
+    base = dict(type="game/profile_changed", sessionId="shared", ts=1, data={"profile": "casual"})
+    advisor.advise(GameEvent(**base, gameId="sonic-the-hedgehog"))
+    assert bus.published == []
+    advisor.advise(GameEvent(**base, gameId="super-mario-world"))
+    assert len(bus.published) == 1
+    assert bus.published[0].gameId == "super-mario-world"
+
+
 def test_profile_changed_publishes_world_advice_with_retrieved_evidence() -> None:
     retriever = FakeWikiRetriever({PAGE: "# Forest of Illusion 4\nSaída secreta no topo."})
     model = FakeAdviceModel(

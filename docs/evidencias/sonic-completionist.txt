@@ -1,0 +1,17 @@
+> game-copilot@0.2.0 demo
+> tsx src/game/demo.ts game=sonic-the-hedgehog fita=completionist speed=0 engine=external observer=false
+
+▶ Game Copilot — sonic-the-hedgehog — fita "completionist" (speed 0x)
+
+[0ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 1. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-1.md
+[400ms] [progression-advisor] (perfil: completionist)
+  Próximo objetivo: Green Hill Act 1. Explore o ato e colete anéis antes de avançar.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-1.md
+[600ms] [progression-advisor] (perfil: completionist)
+  Próximo objetivo: Green Hill Act 2. Explore o ato e colete anéis antes de avançar.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-2.md
+[800ms] [progression-advisor] (perfil: completionist)
+  Próximo objetivo: Green Hill Act 3. Explore o ato e colete anéis antes de avançar.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md

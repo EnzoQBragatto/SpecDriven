@@ -14,6 +14,7 @@ class GameEvent:
     sessionId: str
     ts: int
     data: dict[str, Any]
+    gameId: str = "super-mario-world"
 
 
 @dataclass(frozen=True)
@@ -42,4 +43,5 @@ def recommendation_event(event: GameEvent, data: RecommendationData) -> GameEven
         sessionId=event.sessionId,
         ts=event.ts,
         data=asdict(data),
+        gameId=event.gameId,
     )

@@ -1,0 +1,4 @@
+> game-copilot@0.2.0 check:wiki
+> node scripts/check-wiki.mjs
+
+check:wiki — 43 páginas de entidade com schema completo ✓

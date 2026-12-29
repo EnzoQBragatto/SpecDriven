@@ -1,0 +1,31 @@
+RUN  v3.2.7 <workspace>
+
+ ❯ tests/multi-game.test.ts (3 tests | 1 failed) 125ms
+   ✓ multi-game pela seam do barramento > Sonic recebe uma dica com evidência própria ao entrar em Green Hill 69ms
+   ✓ multi-game pela seam do barramento > coleta de anéis infere completionist sem inventário de Sonic 1ms
+   × multi-game pela seam do barramento > a fita preserva o gameId até as recomendações 55ms
+     → expected 'super-mario-world' to be 'sonic-the-hedgehog' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/multi-game.test.ts > multi-game pela seam do barramento > a fita preserva o gameId até as recomendações
+AssertionError: expected 'super-mario-world' to be 'sonic-the-hedgehog' // Object.is equality
+
+Expected: "sonic-the-hedgehog"
+Received: "super-mario-world"
+
+ ❯ tests/multi-game.test.ts:47:33
+     45|       { topic: GAME_TOPIC.areaEntered, data: { area: "green-hill" } },
+     46|     ] })), bus, { speed: 0 });
+     47|     expect(seen.at(-1)?.gameId).toBe("sonic-the-hedgehog");
+       |                                 ^
+     48|     expect(seen.at(-1)?.data.message).toContain("Green Hill");
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  19:00:46
+   Duration  1.27s (transform 111ms, setup 9ms, collect 693ms, tests 125ms, environment 0ms, prepare 168ms)

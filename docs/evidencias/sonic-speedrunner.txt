@@ -1,0 +1,17 @@
+> game-copilot@0.2.0 demo
+> tsx src/game/demo.ts game=sonic-the-hedgehog fita=speedrunner speed=0 engine=external observer=false
+
+▶ Game Copilot — sonic-the-hedgehog — fita "speedrunner" (speed 0x)
+
+[0ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 1. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-1.md
+[200ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 2. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-2.md
+[400ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 3. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md
+[400ms] [progression-advisor] (perfil: speedrunner)
+  Próximo objetivo: Green Hill Act 3. Priorize alcançar o fim do ato pela rota que você já conhece.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md

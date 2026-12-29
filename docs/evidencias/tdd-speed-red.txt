@@ -1,0 +1,37 @@
+RUN  v3.2.7 <workspace>
+
+ ❯ tests/multi-game.test.ts (9 tests | 1 failed) 173ms
+   ✓ multi-game pela seam do barramento > Sonic recebe uma dica com evidência própria ao entrar em Green Hill 64ms
+   ✓ multi-game pela seam do barramento > coleta de anéis infere completionist sem inventário de Sonic 1ms
+   × multi-game pela seam do barramento > coleta explícita impede classificar exploração rápida como speedrunner 7ms
+     → expected 'speedrunner' to be 'completionist' // Object.is equality
+   ✓ multi-game pela seam do barramento > a fita preserva o gameId até as recomendações 48ms
+   ✓ multi-game pela seam do barramento > progride por pré-requisitos e encerra o recorte depois do ato 3 2ms
+   ✓ multi-game pela seam do barramento > isola o mesmo sessionId entre Sonic e Mario 40ms
+   ✓ multi-game pela seam do barramento > fita Sonic casual infere perfil e recomenda com evidência 3ms
+   ✓ multi-game pela seam do barramento > fita Sonic completionist infere perfil e recomenda com evidência 3ms
+   ✓ multi-game pela seam do barramento > fita Sonic speedrunner infere perfil e recomenda com evidência 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/multi-game.test.ts > multi-game pela seam do barramento > coleta explícita impede classificar exploração rápida como speedrunner
+AssertionError: expected 'speedrunner' to be 'completionist' // Object.is equality
+
+Expected: "completionist"
+Received: "speedrunner"
+
+ ❯ tests/multi-game.test.ts:48:39
+     46|     bus.publish({ gameId: "sonic-the-hedgehog", sessionId: "fast-colle…
+     47|       type: GAME_TOPIC.levelCompleted, data: { level: "green-hill-act-…
+     48|     expect(seen.at(-1)?.data.profile).toBe("completionist");
+       |                                       ^
+     49|   });
+     50|   it("a fita preserva o gameId até as recomendações", async () => {
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  19:02:27
+   Duration  1.26s (transform 103ms, setup 8ms, collect 661ms, tests 173ms, environment 0ms, prepare 129ms)

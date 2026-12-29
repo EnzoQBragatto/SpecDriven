@@ -1,0 +1,15 @@
+> game-copilot@0.2.0 demo
+> tsx src/game/demo.ts game=sonic-the-hedgehog fita=casual speed=0 engine=docker observer=false
+
+ Container game-copilot-emqx Running
+▶ Game Copilot — sonic-the-hedgehog — fita "casual" (speed 0x)
+
+[0ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 1. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-1.md
+[200ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 2. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-2.md
+[400ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: Green Hill Act 3. Avance com calma e mantenha anéis para proteção.
+  evidência: openwiki/sonic-the-hedgehog/levels/green-hill-act-3.md

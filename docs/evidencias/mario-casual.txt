@@ -1,0 +1,11 @@
+> game-copilot@0.2.0 demo
+> tsx src/game/demo.ts fita=casual speed=0 engine=external observer=false
+
+▶ Game Copilot — super-mario-world — fita "casual" (speed 0x)
+
+[0ms] [progression-advisor] (perfil: casual)
+  Próximo objetivo: progredir na área yoshis-island até o castelo Iggy's Castle.
+  evidência: openwiki/super-mario-world/areas/yoshis-island.md
+[2200ms] [progression-advisor] (perfil: casual)
+  A saída normal de forest-of-illusion-4 não progride — o caminho é a saída secreta, que leva a forest-secret-area.
+  evidência: openwiki/super-mario-world/levels/forest-of-illusion-4.md
