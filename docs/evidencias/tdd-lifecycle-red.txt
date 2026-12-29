@@ -1,5 +1,4 @@
-
- RUN  v3.2.7 <workspace>
+RUN  v3.2.7 <workspace>
 
  ❯ tests/player-profiler.test.ts (6 tests | 1 failed) 13ms
    × PlayerProfiler (pela seam do barramento) > não duplica a assinatura no ciclo de vida Nest 10ms
@@ -36,4 +35,3 @@ AssertionError: expected [ { …(4) } ] to have a length of +0 but got 1
       Tests  1 failed | 5 passed (6)
    Start at  18:56:30
    Duration  1.16s (transform 64ms, setup 9ms, collect 611ms, tests 13ms, environment 0ms, prepare 129ms)
-

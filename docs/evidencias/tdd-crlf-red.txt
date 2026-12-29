@@ -1,5 +1,4 @@
-
- RUN  v3.2.7 <workspace>
+RUN  v3.2.7 <workspace>
 
 
 ⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
@@ -23,4 +22,3 @@ KnowledgeLoaderError: openwiki\super-mario-world\areas\chocolate-island.md: bloc
       Tests  no tests
    Start at  18:56:16
    Duration  543ms (transform 53ms, setup 8ms, collect 0ms, tests 0ms, environment 0ms, prepare 139ms)
-

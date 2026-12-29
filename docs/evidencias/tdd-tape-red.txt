@@ -1,5 +1,4 @@
-
- RUN  v3.2.7 <workspace>
+RUN  v3.2.7 <workspace>
 
  ❯ tests/multi-game.test.ts (3 tests | 1 failed) 125ms
    ✓ multi-game pela seam do barramento > Sonic recebe uma dica com evidência própria ao entrar em Green Hill 69ms
@@ -30,4 +29,3 @@ Received: "super-mario-world"
       Tests  1 failed | 2 passed (3)
    Start at  19:00:46
    Duration  1.27s (transform 111ms, setup 9ms, collect 693ms, tests 125ms, environment 0ms, prepare 168ms)
-

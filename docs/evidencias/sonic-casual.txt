@@ -1,8 +1,7 @@
-
 > game-copilot@0.2.0 demo
 > tsx src/game/demo.ts game=sonic-the-hedgehog fita=casual speed=0 engine=docker observer=false
 
- Container game-copilot-emqx Running 
+ Container game-copilot-emqx Running
 ▶ Game Copilot — sonic-the-hedgehog — fita "casual" (speed 0x)
 
 [0ms] [progression-advisor] (perfil: casual)

@@ -1,11 +1,10 @@
-
 > game-copilot@0.2.0 demo
 > tsx src/game/demo.ts game=sonic-the-hedgehog fita=speedrunner speed=0 engine=docker
 
- Container game-copilot-emqx Recreate 
- Container game-copilot-emqx Recreated 
- Container game-copilot-emqx Starting 
- Container game-copilot-emqx Started 
+ Container game-copilot-emqx Recreate
+ Container game-copilot-emqx Recreated
+ Container game-copilot-emqx Starting
+ Container game-copilot-emqx Started
 ▶ Game Copilot — sonic-the-hedgehog — fita "speedrunner" (speed 0x)
 
 - Connecting...
@@ -59,4 +58,3 @@ received_at: 2026-12-29T22:08:39.560Z, topic: game/telemetry/level_started, qos:
 
 received_at: 2026-12-29T22:08:39.624Z, topic: game/telemetry/level_completed, qos: 1, size: 235B
 {"pattern":"game/telemetry/level_completed","data":{"type":"game/telemetry/level_completed","gameId":"sonic-the-hedgehog","sessionId":"sonic-speedrunner","ts":600,"data":{"level":"green-hill-act-3","exit":"normal","durationMs":30000}}}
-

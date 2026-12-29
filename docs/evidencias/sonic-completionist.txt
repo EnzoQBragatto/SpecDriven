@@ -1,4 +1,3 @@
-
 > game-copilot@0.2.0 demo
 > tsx src/game/demo.ts game=sonic-the-hedgehog fita=completionist speed=0 engine=external observer=false
 

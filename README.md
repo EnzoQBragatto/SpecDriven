@@ -15,7 +15,7 @@ Plano e fronteira foram aprovados pelo usuário antes de implementar. O ciclo us
 | Spec pública | [Issue #1](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/issues/1) · [cópia local](docs/specs/sonic.md) |
 | Ticket 1: compatibilidade Windows/Nest | [Issue #2](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/issues/2) · [PR #5](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/pull/5) |
 | Ticket 2: Sonic no mesmo motor | [Issue #3](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/issues/3) · [PR #6](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/pull/6) |
-| Ticket 3: demo e entrega | [Issue #4](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/issues/4) · [PRs do fork](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/pulls?q=is%3Apr) |
+| Ticket 3: demo e entrega | [Issue #4](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/issues/4) · [PR #7](https://github.com/EnzoQBragatto/dio-spec-driven-development-hands-on/pull/7) |
 
 Cada ticket tem branch, PR próprio e dependência nativa do anterior. Leia o [registro de revisão](docs/review.md), a [retrospectiva](docs/retro.md) e o [ADR-0003](docs/adr/0003-multi-game.md).
 

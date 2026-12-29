@@ -1,5 +1,4 @@
-
- RUN  v3.2.7 <workspace>
+RUN  v3.2.7 <workspace>
 
  ❯ tests/multi-game.test.ts (2 tests | 1 failed) 70ms
    ✓ multi-game pela seam do barramento > Sonic recebe uma dica com evidência própria ao entrar em Green Hill 64ms
@@ -11,10 +10,10 @@
  FAIL  tests/multi-game.test.ts > multi-game pela seam do barramento > coleta de anéis infere completionist sem inventário de Sonic
 AssertionError: expected undefined to be 'completionist' // Object.is equality
 
-- Expected: 
+- Expected:
 "completionist"
 
-+ Received: 
++ Received:
 undefined
 
  ❯ tests/multi-game.test.ts:34:43
@@ -32,4 +31,3 @@ undefined
       Tests  1 failed | 1 passed (2)
    Start at  19:00:16
    Duration  1.22s (transform 100ms, setup 10ms, collect 659ms, tests 70ms, environment 0ms, prepare 124ms)
-

@@ -1,4 +1,3 @@
-
 > game-copilot@0.2.0 test
 > vitest run
 
@@ -46,4 +45,3 @@ stderr | tests/mqtt-event-bus.test.ts > MqttEventBus (transporte MQTT via @nestj
       Tests  54 passed (54)
    Start at  19:07:47
    Duration  2.43s (transform 818ms, setup 209ms, collect 7.35s, tests 414ms, environment 3ms, prepare 2.55s)
-
