@@ -43,6 +43,17 @@ function publishLevel(
 }
 
 describe("PlayerProfiler (pela seam do barramento)", () => {
+  it("não duplica a assinatura no ciclo de vida Nest", () => {
+    const localBus = new EventBusDouble();
+    const profiler = new PlayerProfilerService(localBus);
+    profiler.onModuleInit();
+    const seen: unknown[] = [];
+    localBus.subscribe(GAME_TOPIC.profileChanged, (event) => seen.push(event));
+    for (let i = 0; i < 4; i++) {
+      localBus.publish(makeEvent(GAME_TOPIC.areaEntered, "lifecycle", i, { area: "yoshis-island" }));
+    }
+    expect(seen).toHaveLength(0);
+  });
   let bus: EventBusService;
   let profiles: ProfileChangedView[];
 

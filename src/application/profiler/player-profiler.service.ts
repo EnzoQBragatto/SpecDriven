@@ -38,11 +38,7 @@ export class PlayerProfilerService {
   }
 
   onModuleInit(): void {
-    this.bus.subscribe(GAME_TOPIC.areaEntered, (e) => this.onTelemetry(e));
-    this.bus.subscribe(GAME_TOPIC.levelStarted, (e) => this.onTelemetry(e));
-    this.bus.subscribe(GAME_TOPIC.levelCompleted, (e) => this.onTelemetry(e));
-    this.bus.subscribe(GAME_TOPIC.inventoryOpened, (e) => this.onTelemetry(e));
-    this.bus.subscribe(GAME_TOPIC.bossEngaged, (e) => this.onTelemetry(e));
+    // As assinaturas já são instaladas uma única vez no construtor.
   }
 
   private onTelemetry(event: GameEvent): void {

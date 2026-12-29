@@ -62,6 +62,7 @@ function normalizeObject(value: Record<string, unknown>): Record<string, unknown
 }
 
 function schemaData(text: string, file: string): Record<string, unknown> {
+  text = text.replaceAll("\r\n", "\n");
   const fenced = text.match(/```yaml\n([\s\S]*?)\n```/);
   const frontmatter = text.match(/^---\n([\s\S]*?)\n---/);
   if (!fenced && !frontmatter?.[1]) {

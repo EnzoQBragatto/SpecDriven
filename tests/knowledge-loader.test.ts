@@ -53,6 +53,11 @@ afterEach(() => {
 });
 
 describe("loadKnowledge (fixtures)", () => {
+  it("aceita páginas com CRLF do Windows", () => {
+    const root = fixtureRoot();
+    writePage(root, "levels", "crlf.md", FIXTURE_LEVEL().replaceAll("\n", "\r\n"));
+    expect(loadKnowledge("jogo-teste", root).levels).toHaveLength(1);
+  });
   it("monta o índice a partir das páginas do jogo e responde consultas", () => {
     const root = fixtureRoot();
     writePage(root, "levels", "forest-of-illusion-4.md", FIXTURE_LEVEL());
