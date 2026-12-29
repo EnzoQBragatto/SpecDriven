@@ -1,5 +1,8 @@
 # ARCHITECTURE · Game Copilot
 
+## Extensão multi-jogo deste fork
+GamePolicy encapsula área inicial, recomendação e adaptação de sinais. O registro reconhece super-mario-world e sonic-the-hedgehog. AdvisorModule carrega uma wiki por jogo; ProgressionAdvisorService resolve o índice pelo gameId, com Mario como padrão legado. Estado e dedupe usam (gameId, sessionId). PlayerProfilerService usa uma única inferProfile, com sinais de coleta normalizados pela política de Sonic. Somente a política Sonic desabilita velocidade com coleta; Mario mantém a precedência legada. O runtime continua MQTT; doubles só nos testes. O WorldAdvisor Python upstream não foi ampliado para Sonic. Ver ADR-0003 e spec de Sonic para os limites.
+
 > Arquitetura e componentes do sistema. Escopo e decisões em [SCOPE.md](./SCOPE.md).
 > Stack: TypeScript strict · Vitest · OpenWiki (OKF v0.2) · OpenCode + Skills do Matt Pocock como processo de desenvolvimento.
 

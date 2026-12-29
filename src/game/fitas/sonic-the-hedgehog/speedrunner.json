@@ -1,0 +1,61 @@
+{
+  "gameId": "sonic-the-hedgehog",
+  "sessionId": "sonic-speedrunner",
+  "entries": [
+    {
+      "delayMs": 0,
+      "topic": "game/telemetry/area_entered",
+      "data": {
+        "area": "green-hill"
+      }
+    },
+    {
+      "delayMs": 100,
+      "topic": "game/telemetry/level_started",
+      "data": {
+        "level": "green-hill-act-1"
+      }
+    },
+    {
+      "delayMs": 100,
+      "topic": "game/telemetry/level_completed",
+      "data": {
+        "level": "green-hill-act-1",
+        "exit": "normal",
+        "durationMs": 30000
+      }
+    },
+    {
+      "delayMs": 100,
+      "topic": "game/telemetry/level_started",
+      "data": {
+        "level": "green-hill-act-2"
+      }
+    },
+    {
+      "delayMs": 100,
+      "topic": "game/telemetry/level_completed",
+      "data": {
+        "level": "green-hill-act-2",
+        "exit": "normal",
+        "durationMs": 30000
+      }
+    },
+    {
+      "delayMs": 100,
+      "topic": "game/telemetry/level_started",
+      "data": {
+        "level": "green-hill-act-3"
+      }
+    },
+    {
+      "delayMs": 100,
+      "topic": "game/telemetry/level_completed",
+      "data": {
+        "level": "green-hill-act-3",
+        "exit": "normal",
+        "durationMs": 30000
+      }
+    }
+  ]
+}

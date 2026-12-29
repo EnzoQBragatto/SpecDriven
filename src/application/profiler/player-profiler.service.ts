@@ -10,6 +10,7 @@ import {
   observe,
   type ProfileResult,
 } from "../../domain/profiler/infer-profile.js";
+import { gameIdOf, gamePolicy, isGameId, sessionKey } from "../../domain/games/game-policy.js";
 
 interface ProfileSnapshot {
   profile: PlayerProfile;
@@ -35,6 +36,7 @@ export class PlayerProfilerService {
     this.bus.subscribe(GAME_TOPIC.levelCompleted, (e) => this.onTelemetry(e));
     this.bus.subscribe(GAME_TOPIC.inventoryOpened, (e) => this.onTelemetry(e));
     this.bus.subscribe(GAME_TOPIC.bossEngaged, (e) => this.onTelemetry(e));
+    this.bus.subscribe(GAME_TOPIC.itemCollected, (e) => this.onTelemetry(e));
   }
 
   onModuleInit(): void {
@@ -42,14 +44,18 @@ export class PlayerProfilerService {
   }
 
   private onTelemetry(event: GameEvent): void {
-    const state = this.sessions.get(event.sessionId) ?? [];
+    const game = gameIdOf(event);
+    if (!isGameId(game)) return;
+    const key = sessionKey(game, event.sessionId);
+    const state = this.sessions.get(key) ?? [];
     const next = observe(state, event);
-    this.sessions.set(event.sessionId, next);
+    this.sessions.set(key, next);
 
-    const result: ProfileResult | undefined = inferProfile(next);
+    const policy = gamePolicy(game);
+    const result: ProfileResult | undefined = inferProfile(policy.profileEvents(next), policy.profileRules);
     if (!result) return;
 
-    const previous = this.inferred.get(event.sessionId);
+    const previous = this.inferred.get(key);
     if (previous?.profile === result.profile) return;
 
     const snapshot: ProfileSnapshot = {
@@ -57,9 +63,10 @@ export class PlayerProfilerService {
       confidence: result.confidence,
       signals: result.signals,
     };
-    this.inferred.set(event.sessionId, snapshot);
+    this.inferred.set(key, snapshot);
     this.bus.publish({
       type: GAME_TOPIC.profileChanged,
+      gameId: game,
       sessionId: event.sessionId,
       ts: event.ts,
       data: snapshot,

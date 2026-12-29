@@ -44,6 +44,7 @@ function medianOf(values: number[]): number {
 }
 
 export interface ProfilerSignals {
+  hasCollects: boolean;
   medianFast: boolean;
   noSecrets: boolean;
   plentySecrets: boolean;
@@ -61,6 +62,7 @@ export function collectSignals(state: readonly GameEvent[]): ProfilerSignals {
       e.type === GAME_TOPIC.inventoryOpened && e.data.reason === "collect",
   ).length;
   return {
+    hasCollects: collects > 0,
     medianFast: durations.length > 0 && medianOf(durations) < SPEED_MEDIAN_MS,
     noSecrets: secrets === 0,
     plentySecrets: secrets >= COMPLETION_SECRETS,
@@ -70,12 +72,13 @@ export function collectSignals(state: readonly GameEvent[]): ProfilerSignals {
 
 export function inferProfile(
   state: readonly GameEvent[],
+  options: { allowSpeedrunnerWithCollects?: boolean } = {},
 ): ProfileResult | undefined {
   if (state.length < BOOTSTRAP_EVENTS) return undefined;
-  const { medianFast, noSecrets, plentySecrets, plentyCollects } =
+  const { medianFast, noSecrets, plentySecrets, plentyCollects, hasCollects } =
     collectSignals(state);
 
-  if (medianFast && noSecrets) {
+  if (medianFast && noSecrets && (options.allowSpeedrunnerWithCollects !== false || !hasCollects)) {
     return {
       profile: "speedrunner",
       confidence: 1,

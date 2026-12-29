@@ -17,7 +17,7 @@ Em conflito entre código e documentos, **os documentos vencem** — e devem ser
 - Operador deste fork: EnzoQBragatto. O desafio autoriza evoluir para Sonic sem depender de gravação ou confirmação do autor upstream.
 - Plano aprovado: gameId compatível, política por jogo, motor compartilhado e três tickets. Spec em docs/specs/sonic.md e Issues do fork; tracker explícito em docs/agents/issue-tracker.md.
 - [x] Ticket 2: compatibilidade CRLF e assinatura única do perfilador.
-- [ ] Ticket 3: Sonic Green Hill, política e fitas.
+- [x] Ticket 3: Sonic Green Hill, política e fitas.
 - [ ] Ticket 4: demo MQTT, revisão e evidências.
 
 - [x] Bootstrap: documentação + scaffold (TS strict + Vitest, zero deps no core) + `@setup-matt-pocock-skills` (tracker **GitHub Issues** + labels de triagem, single-context: `GLOSSARY.md` + `docs/adr/`)

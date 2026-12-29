@@ -4,6 +4,7 @@ import {
   type GameEvent,
   type GameTopic,
 } from "../domain/events/game-events.js";
+import { isGameId } from "../domain/games/game-policy.js";
 
 export interface TimedEvent {
   event: GameEvent;
@@ -30,9 +31,12 @@ function isTelemetryTopic(topic: unknown): topic is GameTopic {
  */
 export function parseFita(json: string): Fita {
   const raw = JSON.parse(json) as {
+    gameId?: unknown;
     sessionId?: unknown;
     entries?: unknown;
   };
+  const gameId = raw.gameId ?? "super-mario-world";
+  if (!isGameId(gameId)) throw new Error("fita: gameId desconhecido");
   if (typeof raw.sessionId !== "string" || raw.sessionId.length === 0) {
     throw new Error("fita: sessionId ausente");
   }
@@ -48,6 +52,7 @@ export function parseFita(json: string): Fita {
     return {
       event: {
         type: topic,
+        gameId,
         sessionId: raw.sessionId as string,
         ts: 0,
         data: (record.data ?? {}) as Record<string, unknown>,
@@ -84,6 +89,7 @@ export async function runPlaythrough(
     if (wait > 0) await sleep(wait);
     bus.publish({
       type: event.type,
+      ...(event.gameId === undefined ? {} : { gameId: event.gameId }),
       sessionId: fita.sessionId,
       ts: elapsed,
       data: event.data,

@@ -14,7 +14,7 @@ import { ProgressionAdvisorService } from "./progression-advisor.service.js";
     ProgressionAdvisorService,
     {
       provide: KNOWLEDGE_INDEX,
-      useValue: loadKnowledge("super-mario-world"),
+      useValue: [loadKnowledge("super-mario-world"), loadKnowledge("sonic-the-hedgehog")],
     },
   ],
   exports: [ProgressionAdvisorService],
