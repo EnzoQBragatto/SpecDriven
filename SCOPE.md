@@ -48,6 +48,9 @@ O jogo é **Super Mario World** (reconhecimento imediato da plateia, pré-requis
 
 ## 5. Non-goals (explícitos nas specs)
 
+### Extensão aprovada neste fork
+Segundo jogo: Sonic the Hedgehog (1991), Green Hill atos 1–3. gameId no envelope (Mario padrão), política por jogo e estado isolado por jogo/sessão. Coleta explícita de anéis representa exploração; a política Sonic exige ausência de coletas e segredos para speedrunner; Mario preserva a precedência original. Mesmos thresholds e inferência compartilhada. Docker é alternativa local ao Podman para executar a mesma imagem EMQX. WorldAdvisor Python permanece apenas Mario e deve ficar desligado na demo Sonic. Ver docs/specs/sonic.md e ADR-0003. As decisões anteriores descrevem a origem upstream, não restringem a evolução autorizada neste fork.
+
 - ❌ Captura e análise de screenshot real (OCR/vision) — o sistema começa nos eventos mockados.
 - ❌ LLM no caminho determinístico — `PlayerProfiler` e `ProgressionAdvisor` são regras puras; LLM apenas no `WorldAdvisor`.
 - ❌ UI/overlay — o sistema termina nas recomendações textuais no console.

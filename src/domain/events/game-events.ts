@@ -7,13 +7,16 @@ export const GAME_TOPIC = {
   levelCompleted: "game/telemetry/level_completed",
   inventoryOpened: "game/telemetry/inventory_opened",
   bossEngaged: "game/telemetry/boss_engaged",
+  itemCollected: "game/telemetry/item_collected",
   profileChanged: "game/profile_changed",
   recommendations: "game/recommendations",
 } as const;
 
 export type GameTopic = (typeof GAME_TOPIC)[keyof typeof GAME_TOPIC];
+export type GameId = "super-mario-world" | "sonic-the-hedgehog";
 
 export type AreaId =
+  | "green-hill"
   | "yoshis-island"
   | "donut-plains"
   | "forest-of-illusion"
@@ -62,6 +65,7 @@ export interface RecommendationData {
 }
 
 export interface GameEventBase<T extends GameTopic> {
+  gameId?: GameId;
   sessionId: string;
   ts: number;
 }
@@ -76,6 +80,8 @@ export type EventPayload<T extends GameTopic> = T extends typeof GAME_TOPIC.area
         ? InventoryOpenedData
         : T extends typeof GAME_TOPIC.bossEngaged
           ? BossEngagedData
+          : T extends typeof GAME_TOPIC.itemCollected
+            ? { item: "ring" }
           : T extends typeof GAME_TOPIC.profileChanged
             ? ProfileChangedData
             : T extends typeof GAME_TOPIC.recommendations
@@ -85,6 +91,7 @@ export type EventPayload<T extends GameTopic> = T extends typeof GAME_TOPIC.area
 export type GameEvent<T extends GameTopic = GameTopic> = T extends GameTopic
   ? {
       type: T;
+      gameId?: GameId;
       sessionId: string;
       ts: number;
       data: EventPayload<T>;
